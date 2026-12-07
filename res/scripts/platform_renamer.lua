@@ -28,6 +28,7 @@ local M = {}
 local signs = require "platform_renamer_signs"
 
 local STATE_VERSION = 1
+-- Six CHARACTERS, by design (the user, 2026-12-07): a name has to fit on a platform sign.
 local MAX_NAME_LENGTH = 6
 
 -- The mod's public event channel. Verified contract (proven in the Timetables port): an
@@ -55,13 +56,28 @@ local function keyOf(stationIdx, terminalIdx)
     return tostring(stationIdx) .. ":" .. tostring(terminalIdx)
 end
 
+--- The first `n` CHARACTERS of a UTF-8 string. Lua 5.2 has no utf8 library and `#s` counts bytes:
+--- cutting at 6 bytes left 3 letters of "Платформа" or 2 of "番線名", and could split a character in
+--- two (invalid UTF-8 on the sign). A character starts at every byte that is not 10xxxxxx.
+local function firstChars(s, n)
+    local count = 0
+    for i = 1, #s do
+        local b = string.byte(s, i)
+        if b < 0x80 or b >= 0xC0 then
+            count = count + 1
+            if count > n then return string.sub(s, 1, i - 1) end
+        end
+    end
+    return s
+end
+
 local function normName(name)
     if name == nil then return nil end
     local s = tostring(name)
     -- Trim: a trailing space is almost always a typo, and it would be invisible in the UI.
     s = s:gsub("^%s+", ""):gsub("%s+$", "")
     if s == "" then return nil end
-    if #s > MAX_NAME_LENGTH then s = s:sub(1, MAX_NAME_LENGTH) end
+    s = firstChars(s, MAX_NAME_LENGTH)
     return s
 end
 

@@ -213,9 +213,9 @@ local TERMINALS_TAB_TEXTS = {
     "航廈",        -- zh_TW
 }
 
--- Where the term of a written name comes from - the engine half truncates at the same length, so a
--- name that fits here fits there.
-local MAX_NAME_LENGTH = 48
+-- Six characters, as the engine half keeps (platform_renamer.lua): the field refuses the seventh, so
+-- what the player types is what is stored - no silent cut after Enter.
+local MAX_NAME_LENGTH = 6
 
 -- THE WIDTH OF THE NAME COLUMN, in pixels, pinned on every widget we add.
 --

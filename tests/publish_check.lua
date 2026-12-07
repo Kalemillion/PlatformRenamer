@@ -84,6 +84,27 @@ mod.handleEvent("platform_renamer_ui.lua", "PlatformRenamerEdit", "PlatformRenam
 mod.handleEvent("platform_renamer_ui.lua", "PlatformRenamerEdit", "PlatformRenamerEdit",
     { group = 1, station = 1, terminal = 0, name = "Voie B" })
 
+-- SIX CHARACTERS, not six bytes (2026-12-07): accented, Cyrillic and CJK names keep 6 letters and
+-- are never cut inside a character.
+for _, case in ipairs({
+    { typed = "Voie Abc", kept = "Voie A" },
+    { typed = "Quai éè", kept = "Quai é" },
+    { typed = "Платформа", kept = "Платфо" },
+    { typed = "東京駅第一番線", kept = "東京駅第一番" },
+    { typed = "  1TER  ", kept = "1TER" },
+}) do
+    mod.handleEvent("platform_renamer_ui.lua", "PlatformRenamerEdit", "PlatformRenamerEdit",
+        { group = 9, station = 0, terminal = 0, name = case.typed })
+    -- Read back the way a consumer does: ask, and read the published names.
+    sentCommands = {}
+    mod.handleEvent("test", "PlatformRenamerQuery", "PlatformRenamerQuery", nil)
+    local p = sentCommands[1] and sentCommands[1].param
+    local got = p and p.names and p.names["9"] and p.names["9"]["0:0"]
+    check("'" .. case.typed .. "' is stored as '" .. case.kept .. "'", got == case.kept, got)
+end
+mod.handleEvent("platform_renamer_ui.lua", "PlatformRenamerEdit", "PlatformRenamerEdit",
+    { group = 9, station = 0, terminal = 0, name = "" })
+
 -- A consumer asks for the names: this is the call another mod makes.
 sentCommands = {}
 mod.handleEvent("timetable_gs.lua", "PlatformRenamerQuery", "PlatformRenamerQuery", nil)
