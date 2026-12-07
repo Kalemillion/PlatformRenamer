@@ -108,4 +108,5 @@ manager's pickers. All rail and harbour stations. 13 languages.
 
 ## Credits
 
-Kalemillion.
+Author: Kalemillion
+Dev: Claude Opus 5.5
