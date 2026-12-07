@@ -2794,7 +2794,7 @@ local function serviceWindow()
     end
 
     -- The names are wanted exactly when a station window is in front of the player - and ONCE per
-    -- window: the second look must not ask a second time (found by tests/probe_check.lua).
+    -- window: the second look must not ask a second time.
     if isStationGroup and not askedThisWindow then
         askedThisWindow = true
         namesWanted = true

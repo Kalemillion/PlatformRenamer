@@ -94,8 +94,6 @@ res/scripts/platform_renamer.lua          engine half: stores, saves, publishes 
 res/scripts/platform_renamer_ui.lua       GUI half: Terminals tab, line manager
 res/scripts/platform_renamer_signs.lua    the names on the platform signs
 res/scripts/platform_renamer_strings.lua  translations used by the scripts (same as strings.lua)
-tests/                                    offline suites, run from the mod folder:
-                                          lua tests/numbers_check.lua (and the others)
 ```
 
 ## Changelog

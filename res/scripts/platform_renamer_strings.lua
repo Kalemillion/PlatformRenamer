@@ -8,8 +8,8 @@ a state has none (`eis_os_commonapi2_1/res/scripts/commonapi2/init.lua:306`), an
 holds what it read at start-up. So the UI script translates from this table first, and asks `_` only
 for a language this table does not carry.
 
-`strings.lua` (what the game reads) must stay IDENTICAL to this table: `tests/publish_check.lua`
-compares the two key by key, so editing one without the other fails offline.
+`strings.lua` (what the game reads) must stay IDENTICAL to this table: edit both
+together.
 ]]
 return {
     en = {
@@ -20,7 +20,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ name",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Click to rename this platform",
         PLATFORM_RENAMER_HINT = "Platform name",
-        PLATFORM_RENAMER_DESC = "Give the platforms of a station their own names. Names are saved with the game and published for other mods to use.",
+        PLATFORM_RENAMER_DESC = "Give every platform of a station or a harbour its own name: it replaces the number in the Terminals tab and on the platform signs.",
     },
     fr = {
         PLATFORM_RENAMER_RENAMING = "Renommage du quai {x}...",
@@ -30,7 +30,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ nommer",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Cliquez pour nommer ce quai",
         PLATFORM_RENAMER_HINT = "Nom du quai",
-        PLATFORM_RENAMER_DESC = "Donnez un nom aux quais d'une gare. Les noms sont enregistrés avec la partie et publiés pour les autres mods.",
+        PLATFORM_RENAMER_DESC = "Donnez un nom à chaque quai d'une gare ou d'un port : il remplace le numéro dans l'onglet Terminaux et sur les panneaux de quai.",
     },
     de = {
         PLATFORM_RENAMER_RENAMING = "Bahnsteig {x} wird umbenannt...",
@@ -40,7 +40,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ Name",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Klicken, um diesen Bahnsteig zu benennen",
         PLATFORM_RENAMER_HINT = "Bahnsteigname",
-        PLATFORM_RENAMER_DESC = "Gibt den Bahnsteigen einer Station eigene Namen. Die Namen werden mit dem Spielstand gespeichert und für andere Mods veröffentlicht.",
+        PLATFORM_RENAMER_DESC = "Geben Sie jedem Bahnsteig einer Station oder eines Hafens einen eigenen Namen: Er ersetzt die Nummer im Tab Terminals und auf den Bahnsteigschildern.",
     },
     es = {
         PLATFORM_RENAMER_RENAMING = "Renombrando el andén {x}...",
@@ -50,7 +50,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ nombre",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Haz clic para renombrar este andén",
         PLATFORM_RENAMER_HINT = "Nombre del andén",
-        PLATFORM_RENAMER_DESC = "Da un nombre propio a los andenes de una estación. Los nombres se guardan con la partida y se publican para que otros mods los usen.",
+        PLATFORM_RENAMER_DESC = "Da un nombre propio a cada andén de una estación o de un puerto: sustituye el número en la pestaña Terminales y en los carteles del andén.",
     },
     it = {
         PLATFORM_RENAMER_RENAMING = "Rinomina del binario {x}...",
@@ -60,7 +60,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ nome",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Clicca per rinominare questo binario",
         PLATFORM_RENAMER_HINT = "Nome del binario",
-        PLATFORM_RENAMER_DESC = "Dai un nome proprio ai binari di una stazione. I nomi vengono salvati con la partita e resi disponibili agli altri mod.",
+        PLATFORM_RENAMER_DESC = "Dai un nome proprio a ogni binario di una stazione o di un porto: sostituisce il numero nella scheda Capolinea e sui cartelli del binario.",
     },
     nl = {
         PLATFORM_RENAMER_RENAMING = "Perron {x} wordt hernoemd...",
@@ -70,7 +70,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ naam",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Klik om dit perron te hernoemen",
         PLATFORM_RENAMER_HINT = "Perronnaam",
-        PLATFORM_RENAMER_DESC = "Geef de perrons van een station een eigen naam. De namen worden met het spel opgeslagen en gedeeld met andere mods.",
+        PLATFORM_RENAMER_DESC = "Geef elk perron van een station of haven een eigen naam: de naam vervangt het nummer op het tabblad Terminals en op de perronborden.",
     },
     pl = {
         PLATFORM_RENAMER_RENAMING = "Zmiana nazwy peronu {x}...",
@@ -80,7 +80,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ nazwa",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Kliknij, aby zmienić nazwę tego peronu",
         PLATFORM_RENAMER_HINT = "Nazwa peronu",
-        PLATFORM_RENAMER_DESC = "Nadaj peronom stacji własne nazwy. Nazwy są zapisywane razem z grą i udostępniane innym modom.",
+        PLATFORM_RENAMER_DESC = "Nadaj każdemu peronowi stacji lub portu własną nazwę: zastępuje ona numer na zakładce Terminale i na tablicach peronowych.",
     },
     pt_BR = {
         PLATFORM_RENAMER_RENAMING = "Renomeando a plataforma {x}...",
@@ -90,7 +90,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ nome",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Clique para renomear esta plataforma",
         PLATFORM_RENAMER_HINT = "Nome da plataforma",
-        PLATFORM_RENAMER_DESC = "Dê nomes próprios às plataformas de uma estação. Os nomes são salvos com o jogo e disponibilizados para outros mods.",
+        PLATFORM_RENAMER_DESC = "Dê um nome próprio a cada plataforma de uma estação ou de um porto: ele substitui o número na aba Terminais e nas placas da plataforma.",
     },
     ru = {
         PLATFORM_RENAMER_RENAMING = "Переименование платформы {x}...",
@@ -100,7 +100,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ название",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "Нажмите, чтобы переименовать эту платформу",
         PLATFORM_RENAMER_HINT = "Название платформы",
-        PLATFORM_RENAMER_DESC = "Даёт платформам станции собственные названия. Названия сохраняются вместе с игрой и доступны другим модам.",
+        PLATFORM_RENAMER_DESC = "Дайте собственное название каждой платформе станции или порта: оно заменит номер на вкладке «Терминалы» и на табличках платформы.",
     },
     ja = {
         PLATFORM_RENAMER_RENAMING = "{x}番線の名前を変更中...",
@@ -110,7 +110,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ 名前",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "クリックしてこの番線の名前を変更",
         PLATFORM_RENAMER_HINT = "番線の名前",
-        PLATFORM_RENAMER_DESC = "駅の各番線に個別の名前を付けます。名前はセーブデータに保存され、他のMODからも利用できます。",
+        PLATFORM_RENAMER_DESC = "駅や港の各番線に名前を付けられます。番号の代わりに、ターミナルタブと番線標識にその名前が表示されます。",
     },
     ko = {
         PLATFORM_RENAMER_RENAMING = "{x}번 승강장 이름 변경 중...",
@@ -120,7 +120,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ 이름",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "클릭하여 이 승강장의 이름 변경",
         PLATFORM_RENAMER_HINT = "승강장 이름",
-        PLATFORM_RENAMER_DESC = "역의 승강장에 각각 이름을 붙입니다. 이름은 게임과 함께 저장되며 다른 모드에서도 사용할 수 있습니다.",
+        PLATFORM_RENAMER_DESC = "역이나 항구의 각 승강장에 이름을 붙일 수 있습니다. 번호 대신 터미널 탭과 승강장 표지판에 그 이름이 표시됩니다.",
     },
     zh_CN = {
         PLATFORM_RENAMER_RENAMING = "正在重命名{x}号站台...",
@@ -130,7 +130,7 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ 名称",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "点击以重命名此站台",
         PLATFORM_RENAMER_HINT = "站台名称",
-        PLATFORM_RENAMER_DESC = "为车站的各个站台单独命名。名称随存档保存，并提供给其他模组使用。",
+        PLATFORM_RENAMER_DESC = "为车站或港口的每个站台单独命名：名称会替代“站台”选项卡和站台标牌上的编号。",
     },
     zh_TW = {
         PLATFORM_RENAMER_RENAMING = "正在重新命名第{x}月臺...",
@@ -140,6 +140,6 @@ return {
         PLATFORM_RENAMER_UNNAMED = "+ 名稱",
         PLATFORM_RENAMER_CLICK_TO_RENAME = "點擊以重新命名此月臺",
         PLATFORM_RENAMER_HINT = "月臺名稱",
-        PLATFORM_RENAMER_DESC = "為車站的各個月臺單獨命名。名稱會隨存檔儲存，並提供給其他模組使用。",
+        PLATFORM_RENAMER_DESC = "為車站或港口的每個月臺單獨命名：名稱會取代「航廈」分頁和月臺標牌上的編號。",
     },
 }

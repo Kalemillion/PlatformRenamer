@@ -83,7 +83,7 @@ local RELABELLED = {
 -- as for the lists above). Empty until a station needs it.
 local EXCLUDED = {
 }
-M.EXCLUDED = EXCLUDED   -- the same table, for the tests
+M.EXCLUDED = EXCLUDED   -- the same table, readable from outside
 
 -- `type` of the constructions wrapped by the all-in-one rule.
 local STATION_TYPES = { RAIL_STATION = true, HARBOR = true }
@@ -173,7 +173,7 @@ local function namesOf(params)
     return any and out or nil
 end
 
---- Make the numbering hand `names` to the platform modules. Exposed for the tests.
+--- Make the numbering hand `names` to the platform modules.
 function M.wrapResult(result, names)
     if type(result) ~= "table" or names == nil then return result end
     local original = result.platformCallback
@@ -220,7 +220,6 @@ local function keysByTerminalGroup(result)
 end
 
 --- Rewrite the platform-number labels of a finished result. Returns the count rewritten.
---- Exposed for the tests.
 function M.relabelResult(result, names)
     if type(result) ~= "table" or names == nil or type(result.labelText) ~= "table"
         or type(result.models) ~= "table" then
@@ -434,7 +433,7 @@ end
 --- 18:33 and 19:00). `api.cmd.make.buildProposal` evaluates the same proposal, so it is no way out.
 local blocked = {}
 
---- Hand the persistent table in (engine half: `state.signsBlocked`). Exposed for the tests.
+--- Hand the persistent table in (engine half: `state.signsBlocked`).
 function M.setBlockedStore(store)
     if type(store) == "table" then blocked = store end
 end

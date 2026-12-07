@@ -21,7 +21,6 @@ Files:
     res/scripts/platform_renamer_signs.lua          the names on the platform signs
     res/scripts/platform_renamer_strings.lua        translations for the mod's own scripts
                                                     (identical to strings.lua)
-    tests/                                          offline suites: `lua tests/<name>.lua`
 ]]
 
 function data()
@@ -32,6 +31,7 @@ function data()
             severityRemove = "NONE",
             name = "Platform Renamer",
             description = _("PLATFORM_RENAMER_DESC"),
+            tags = { "Script Mod" },
             authors = {
                 {
                     name = "Kalemillion",
