@@ -290,7 +290,14 @@ api = {
         end,
         system = {
             stationGroupSystem = { getStationGroup = function(st) return 500 end },
-            streetConnectorSystem = { getStation2ConstructionMap = function() return { [10] = 900, [11] = 900 } end },
+            streetConnectorSystem = {
+                getStation2ConstructionMap = function() return { [10] = 900, [11] = 900 } end,
+                -- per station, answering from whatever the map mock says (the map itself is only
+                -- the fallback; mapCalls counts how often it is built)
+                getConstructionEntityForStation = function(st)
+                    return api.engine.system.streetConnectorSystem.getStation2ConstructionMap()[st]
+                end,
+            },
         },
     },
 }
@@ -427,6 +434,43 @@ fresh.markAllDirty()
 fresh.update(names)
 check(throws == 2, "reload: without the entry it is tried (store is what protects it)")
 game.interface.upgradeConstruction = savedUpgrade
+
+-- Constructions are asked station by station; the whole map is only built when that call fails.
+do
+    local scs = api.engine.system.streetConnectorSystem
+    local perStation, mapCalls = scs.getConstructionEntityForStation, 0
+    local mapOf = function() mapCalls = mapCalls + 1; return { [10] = 902, [11] = 902 } end
+    constructions[902] = { fileName = "station/rail/modular_station/modular_station.con", stations = { 10, 11 }, params = { seed = 1 } }
+    scs.getStation2ConstructionMap = mapOf
+    local before = #upgrades
+    fresh.setBlockedStore({})
+    fresh.markAllDirty()
+    fresh.update(names)
+    check(#upgrades == before + 1 and upgrades[#upgrades].conId == 902, "per station: construction found")
+    -- the per-station mock reads the map mock, once per station: 2 calls, no extra map build
+    check(mapCalls == 2, "per station: no whole-map build on top (got " .. tostring(mapCalls) .. ")")
+    scs.getConstructionEntityForStation = function() error("missing") end
+    constructions[902].params = { seed = 1 }
+    mapCalls = 0
+    fresh.markAllDirty()
+    fresh.update(names)
+    check(#upgrades == before + 2 and upgrades[#upgrades].conId == 902, "fallback: found through the map")
+    check(mapCalls == 1, "fallback: map built once per pass (got " .. tostring(mapCalls) .. ")")
+    scs.getConstructionEntityForStation = perStation
+end
+
+-- Only params.platformRenamer is read: a params table that explodes when walked is never walked.
+do
+    local walked = false
+    local params = setmetatable({ platformRenamer = { ["0:3"] = "Voie X" } }, {
+        __pairs = function() walked = true; return next, {}, nil end })
+    constructions[902].params = params
+    local before = #upgrades
+    fresh.markAllDirty()
+    fresh.update(names)
+    check(#upgrades == before, "current names read from params.platformRenamer: no rebuild needed")
+    check(not walked, "current names: the rest of the params is not walked")
+end
 
 print(string.format("signs_check: %d checks, %d failed", passed + failed, failed))
 if failed > 0 then

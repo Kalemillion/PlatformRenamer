@@ -102,6 +102,8 @@ tests/                                    offline suites, run from the mod folde
 
 **Next**: the 6-character limit counts characters, not bytes (accented, Cyrillic and CJK names
 were cut short, sometimes inside a character); the rename field stops at 6 characters too.
+Lighter sign checks: only the names are read from a station's parameters, and each station's
+construction is looked up on its own instead of through the whole map.
 
 **1.0**: first release. Platform names in the Terminals tab, on the signs and in the line
 manager's pickers. All rail and harbour stations. 13 languages.

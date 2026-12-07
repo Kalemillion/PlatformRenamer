@@ -412,9 +412,12 @@ local function wantedFor(con, namesByGroup)
     return wanted
 end
 
+--- The names a construction carries. Only `params.platformRenamer` is read and copied: the rest
+--- of the params (huge on a Freestyle station) is never walked.
 local function currentOf(con)
-    local params = plainCopy(con.params, 1)
-    return namesOf(params) or {}
+    local ok, raw = pcall(function() return con.params[M.PARAM_KEY] end)
+    if not ok or raw == nil then return {} end
+    return namesOf({ [M.PARAM_KEY] = plainCopy(raw, 1) }) or {}
 end
 
 --- Constructions refused by the engine, kept IN THE SAVEGAME (`state.signsBlocked`, conId as a
@@ -467,32 +470,52 @@ local function upgrade(conId, con, wanted)
     return stuck
 end
 
+--- The construction of one station, or nil. Asked station by station
+--- (`getConstructionEntityForStation`, the call the GUI half already uses), so the whole
+--- station -> construction map is never built; the map stays as the fallback.
+local stationMap = nil   -- only filled when the per-station call is missing or fails
+
+local function constructionOfStation(stationEntity)
+    local okOne, conId = pcall(function()
+        return api.engine.system.streetConnectorSystem.getConstructionEntityForStation(stationEntity)
+    end)
+    if okOne then return conId end
+    note("noperstation", "getConstructionEntityForStation failed (" .. tostring(conId) .. "): using the map")
+    if stationMap == nil then
+        local okMap, map = pcall(function()
+            return api.engine.system.streetConnectorSystem.getStation2ConstructionMap()
+        end)
+        if not okMap or map == nil then
+            note("nomap", "getStation2ConstructionMap failed: " .. tostring(map))
+            return nil
+        end
+        stationMap = map
+    end
+    local okCon, fromMap = pcall(function() return stationMap[stationEntity] end)
+    return okCon and fromMap or nil
+end
+
 --- The constructions of the given groups, as conId -> true.
 local function constructionsOf(groupKeys)
     local out = {}
-    local okMap, map = pcall(function()
-        return api.engine.system.streetConnectorSystem.getStation2ConstructionMap()
-    end)
-    if not okMap or map == nil then
-        note("nomap", "getStation2ConstructionMap failed: " .. tostring(map))
-        return out
-    end
+    stationMap = nil   -- a map is only good for one pass
     for groupKey in pairs(groupKeys) do
         local group = getComponent(tonumber(groupKey), api.type.ComponentType.STATION_GROUP)
         if group == nil then
             note("nogroup:" .. tostring(groupKey), "group " .. tostring(groupKey) .. " cannot be read")
         else
             for _, stationEntity in ipairs(toArray(group.stations)) do
-                local okCon, conId = pcall(function() return map[stationEntity] end)
-                if okCon and type(conId) == "number" and conId > 0 then
+                local conId = constructionOfStation(stationEntity)
+                if type(conId) == "number" and conId > 0 then
                     out[conId] = true
                 else
                     note("nocon:" .. tostring(stationEntity), "station " .. tostring(stationEntity) .. " of group "
-                        .. tostring(groupKey) .. " has no construction (" .. tostring(okCon) .. ", " .. type(conId) .. ")")
+                        .. tostring(groupKey) .. " has no construction (" .. type(conId) .. ")")
                 end
             end
         end
     end
+    stationMap = nil
     return out
 end
 
